@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apology & Love for My Dear Wife</title>
+    <!-- Canvas Confetti Library for Ribbon Celebration -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Falling Hearts Animation */
+        .falling-heart {
+            position: absolute;
+            top: -10vh;
+            color: #ff3366;
+            font-size: 1.2rem;
+            user-select: none;
+            pointer-events: none;
+            animation: fall linear infinite;
+            z-index: 1;
+        }
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) translateX(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) translateX(20px) rotate(360deg);
+                opacity: 0.2;
+            }
+        }
+
+        /* Container & Pages */
+        .container {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 600px;
+            padding: 20px;
+        }
+        .page {
+            display: none;
+            background: #fff0f3;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(255, 105, 135, 0.3);
+            padding: 30px 20px;
+            text-align: center;
+            border: 3px solid #ffb6c1;
+            position: relative;
+            width: 100%;
+        }
+        .page.active {
+            display: block;
+        }
+
+        /* Typography & Content Styles */
+        h1 {
+            color: #d63384;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+        p {
+            color: #4a4a4a;
+            font-size: 1.05rem;
+            line-height: 1.6;
+            margin: 12px 0;
+        }
+        .highlight-box {
+            background: rgba(255, 182, 193, 0.2);
+            border-radius: 10px;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px dashed #ff69b4;
+        }
+        .grid-boxes {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 15px 0;
+        }
+        .mini-card {
+            background: #111;
+            color: #fff;
+            border: 2px solid #ff3366;
+            border-radius: 10px;
+            padding: 10px 5px;
+            font-size: 0.8rem;
+            box-shadow: 0 0 10px rgba(255, 51, 102, 0.4);
+        }
+        .mini-card span {
+            font-size: 1.5rem;
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        /* Buttons */
+        .btn-container {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            position: relative;
+            min-height: 50px;
+        }
+        .custom-btn {
+            background: linear-gradient(135deg, #ff3366 0%, #ff69b4 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 51, 102, 0.4);
+            transition: transform 0.2s, background 0.2s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .custom-btn:hover {
+            transform: scale(1.05);
+        }
+        .black-btn {
+            background: #111;
+            color: white;
+            border: 2px solid #ff3366;
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        /* Dancing Sticker Animation */
+        .dancing-sticker {
+            font-size: 4rem;
+            animation: bounceDance 0.8s infinite alternate ease-in-out;
+            margin: 10px 0;
+        }
+        @keyframes bounceDance {
+            0% { transform: translateY(0) rotate(-5deg); }
+            100% { transform: translateY(-15px) rotate(5deg); }
+        }
+
+        .flower-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            justify-items: center;
+            align-items: center;
+            margin: 20px 0;
+        }
+        .flower-item {
+            font-size: 3rem;
+            animation: popIn 0.5s ease-in-out;
+        }
+        @keyframes popIn {
+            0% { transform: scale(0); }
+            80% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* Footer Signature Style */
+        .footer-sig {
+            margin-top: 25px;
+            font-size: 0.95rem;
+            color: #b02a6b;
+            border-top: 1px dashed #ffb6c1;
+            padding-top: 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Falling Hearts Generator Container -->
+    <div id="hearts-container"></div>
+
+    <div class="container">
+
+        <!-- PAGE 1 -->
+        <div class="page active" id="page-1">
+            <div style="font-size: 2.5rem; margin-bottom: 5px;">❤️ 💖 ❤️</div>
+            <h1>Hey my dear jaan... 🥰😍</h1>
+            <h2 style="color: #ff3366; margin-bottom: 15px;">I am sorry 😔</h2>
+            <p>Ami jani tui amar opor reg kora achies ,<br>r etao jani vul ta Amari chilo ami tokea sob somoy vul bhuji tar jonno really sorry .. 😔❤️</p>
+            <div class="btn-container">
+                <button type="button" class="custom-btn" onclick="nextPage(2)">Thik achhe bol 💕</button>
+            </div>
+        </div>
+
+        <!-- PAGE 2 -->
+        <div class="page" id="page-2">
+            <h3 style="color: #ff3366;">Mon theke bolchi sorry 💕</h3>
+            <h1 style="font-family: cursive; margin: 10px 0;">My dear wife .... 😽😽</h1>
+            <p style="font-size: 0.95rem;">
+                Ami jani ami tokea hurt korchi,eta vabei amkea onek kharap lagea<br><br>
+                Tui je amar jonno koto special seta ami tokea bolea bhujatea parbo<br><br>
+                Ja hoyeache tar jonno kono excuse nei , jeta hoyeachea sob amar does a hoyeachea seta ami manchi<br><br>
+                Ami kotha dichi a rokom vul r hobea naaa tui amkea eto valo bashis r ami shudhu tokea kostei dieachi , tokea thik korea bhujtea parini<br><br>
+                Ter jonno I really sorry..😔❤️
+            </p>
+            <div class="btn-container">
+                <button type="button" class="custom-btn" onclick="nextPage(3)">r o kichu achea ✨</button>
+            </div>
+        </div>
+
+        <!-- PAGE 3 -->
+        <div class="page" id="page-3">
+            <div class="dancing-sticker">💃🕺</div>
+            <h2 style="color: #d63384;">তুমি জানো..? 💕</h2>
+            <p>
+                তোমার সাথে কথা না হলে দিনটা অসম্পূর্ণ লাগে... 💖<br>
+                তোমার হাসিটা আমার সবচেয়ে প্রিয় জিনিস...<br>
+                তুমি রাগ করলে খুব খারাপ লাগে, আর তোমার একটাও <strong>“হুম”</strong> আমার সারাদিনের ক্লান্তি ভুলিয়ে দেয়...! 💌
+            </p>
+            <div class="highlight-box">
+                <p style="color: #d63384; font-weight: bold;">আমি তোমাকে অনেক অনেক অনেক বেশি ভালোবাসি... 💕</p>
+            </div>
+            <p>তুমি শুধু আমার... চিরদিনের জন্য... 💖</p>
+            <p style="font-style: italic; color: #666; font-size: 0.9rem;">Thanks for coming in my life and making it so beautiful 💕</p>
+            <div class="btn-container">
+                <button type="button" class="custom-btn" onclick="nextPage(4)">R ekbar button press kor ❤️</button>
+            </div>
+        </div>
+
+        <!-- PAGE 4 -->
+        <div class="page" id="page-4">
+            <h2 style="color: #ff3366; margin-bottom: 10px;">তুমি আমার জন্য অনেক অনেক Special 💖</h2>
+            <div class="grid-boxes">
+                <div class="mini-card">
+                    <span>🌙</span>
+                    তুমি আমার চাঁদের মতো, যে অন্ধকারেও আমার জীবন আলোকিত করে..
+                </div>
+                <div class="mini-card">
+                    <span>☀️</span>
+                    তুমি আমার সূর্যের মতো, যে আমার প্রতিটা দিনকে উজ্জ্বল করে তোলে..
+                </div>
+                <div class="mini-card">
+                    <span>⭐</span>
+                    তুমি আমার স্বপ্ন, আমার ভালোবাসা, আমার সবকিছু..
+                </div>
+                <div class="mini-card">
+                    <span>🌸</span>
+                    তোমার একটা হাসি আমার হাজার কষ্ট ভুলিয়ে দেয়.. তুমি আমার শান্তি..
+                </div>
+                <div class="mini-card">
+                    <span>🦋</span>
+                    তোমার সাথে কাটানো প্রতিটা মুহূর্ত আমার জীবনের সবচেয়ে সুন্দর সময়..
+                </div>
+                <div class="mini-card">
+                    <span>💖</span>
+                    তোমাকে ছাড়া এক মুহূর্তও কল্পনা করতে পারি না.. তুমি আমার প্রাণ..
+                </div>
+            </div>
+            <h2 style="color: #ff3366; margin: 10px 0;">I Love You 💕</h2>
+            <p style="font-size: 0.9rem;">
+                I love you 😘😘❤️💕😘😘<br>
+                I love you My dear wife 💋❤️❤️😘💋❤️❤️<br>
+                I love you so much 💖😘😘💋💘😘
+            </p>
+            <div class="btn-container">
+                <button type="button" class="custom-btn" onclick="nextPage(5)">last bar press kor ❤️</button>
+            </div>
+        </div>
+
+        <!-- PAGE 5 -->
+        <div class="page" id="page-5">
+            <h2 style="color: #ff3366;">I'm Really Sorry 😔</h2>
+            <p style="margin: 10px 0;">
+                I am really sorry...😔😔<br>
+                Khoma korea dao na go amkea 🥰<br>
+                Sob kichu bhulea jao r cholo noton korea ager moto amder relationship ta suru kori , sob reg aviman vulea giea ....<br>
+                Tumi tumer ei suner jonno to ei tuku kortee parbea bolo 😊😊😊
+            </p>
+            <p style="font-weight: bold; color: #d63384; margin: 10px 0;">I love you sona 🥰😘👥❤️❤️❤️</p>
+            
+            <div class="btn-container" id="final-btn-box">
+                <button type="button" class="custom-btn" onclick="nextPage(6); triggerRibbonCelebration();">I love you too sona 🥰</button>
+                <button type="button" class="black-btn" id="noBtn" onmouseover="moveNoButton()" onclick="moveNoButton()">naa</button>
+            </div>
+        </div>
+
+        <!-- PAGE 6 (REVELATION PAGE WITH RIBBON CELEBRATION) -->
+        <div class="page" id="page-6">
+            <h2 style="color: #ff3366;">Yay! Thank you my love! 🎉</h2>
+            <div class="flower-grid">
+                <div class="flower-item">💐</div>
+                <div class="flower-item">🌷</div>
+                <div class="flower-item">🌻</div>
+                <div class="flower-item">🧸</div>
+                <div class="flower-item">✨</div>
+                <div class="flower-item">💃</div>
+            </div>
+            <p style="font-size: 1.1rem; color: #d63384; font-weight: bold; margin-top: 15px;">
+                 I love you sona 😘👥❤️.....I love you so much my dear wife! 💖✨
+            </p>
+            <div class="footer-sig">
+                Made with 💖 by Sudarshan 😊
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function nextPage(pageNumber) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(p => {
+                p.classList.remove('active');
+            });
+            const targetPage = document.getElementById(`page-${pageNumber}`);
+            if (targetPage) {
+                targetPage.classList.add('active');
+            }
+        }
+
+        function moveNoButton() {
+            const noBtn = document.getElementById('noBtn');
+            const x = Math.random() * 160 - 80;
+            const y = Math.random() * 60 - 30;
+            noBtn.style.transform = `translate(${x}px, ${y}px)`;
+        }
+
+        // 360-degree All-Around Ribbon / Streamer Celebration Effect
+        function triggerRibbonCelebration() {
+            var duration = 4 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            function randomInRange(min, max) {
+                return Math.random() * (max - min) + min;
+            }
+
+            var interval = setInterval(function() {
+                var timeLeft = animationEnd - Date.now();
+
+                if (timeLeft <= 0) {
+                    return clearInterval(interval);
+                }
+
+                var particleCount = 50 * (timeLeft / duration);
+                
+                // Launch ribbons and confetti from multiple random spots all around the screen
+                confetti(Object.assign({}, defaults, { 
+                    particleCount, 
+                    origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 },
+                    shapes: ['square', 'circle'],
+                    colors: ['#ff0000', '#ff69b4', '#ff1493', '#ffd700', '#00ffff', '#ff6347']
+                }));
+                confetti(Object.assign({}, defaults, { 
+                    particleCount, 
+                    origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 },
+                    shapes: ['square', 'circle'],
+                    colors: ['#ff0000', '#ff69b4', '#ff1493', '#ffd700', '#00ffff', '#ff6347']
+                }));
+            }, 250);
+        }
+
+        function createFallingHeart() {
+            const container = document.getElementById('hearts-container');
+            if (!container) return;
+            const heart = document.createElement('div');
+            heart.classList.add('falling-heart');
+            heart.innerHTML = ['❤️', '💖', '💕', '💗', '💓'][Math.floor(Math.random() * 5)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            heart.style.fontSize = (Math.random() * 1 + 0.8) + 'rem';
+            container.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        setInterval(createFallingHeart, 300);
+    </script>
+</body>
+</html>
